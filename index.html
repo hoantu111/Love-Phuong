@@ -3,10 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black" />
-<meta name="theme-color" content="#0c0b14" />
 <title>Gửi người thương</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,8 +10,7 @@
 <style>
 :root{--rose:#c2255c;--pink:#ff6ea1;--gold:#ffe3b8;--cream:#fff8fa;--script:"Dancing Script","Brush Script MT",cursive;--serif:"Playfair Display",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#161a2b 0%,#0c0b14 60%,#05050a 100%);color:var(--cream);font-family:var(--sans);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{position:fixed;inset:0;width:100%}
+html,body{height:100%;margin:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#161a2b 0%,#0c0b14 60%,#05050a 100%);color:var(--cream);font-family:var(--sans);user-select:none;-webkit-tap-highlight-color:transparent}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 /* Điện thoại/iPad đang cầm dọc: xoay cả trang 90° để hiển thị như màn ngang */
 html.rot body{position:fixed;left:0;top:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
@@ -80,11 +75,8 @@ button{font:inherit;color:inherit}
 .yes{background:linear-gradient(135deg,#e8337a,#ff7aa8);border-color:#ffd6e3;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
 .no{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);box-shadow:none;font-size:calc(19px*var(--k,1))}
 .no.run{position:fixed;z-index:40;transition:left .28s ease,top .28s ease}
-.music,.fs{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));z-index:30;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#fff;opacity:.3;cursor:pointer;transition:opacity .3s}
-.music{right:8px}.fs{left:8px}
-.music:hover,.fs:hover,.music:active,.fs:active{opacity:.85}
-.music svg,.fs svg{width:22px;height:22px}
-.music .x{display:none}.music.off .w{display:none}.music.off .x{display:block}
+.music{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:30;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(15,12,20,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12.5px;cursor:pointer}
+.fs{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:30;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(15,12,20,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12.5px;cursor:pointer}
 .short .card{padding-top:6px}.short .choices{min-height:50px;margin-top:2px}.short .btn{padding:6px 22px}.short .hint{height:14px;margin-top:2px}.short .dots{margin-top:2px}
 .fly{position:fixed;z-index:50;pointer-events:none;font-size:20px;left:0;top:0;animation:fly var(--d) ease-out forwards}
 @keyframes fly{from{opacity:1;transform:translate(var(--x),var(--y)) scale(.6)}to{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) - var(--up))) scale(var(--s)) rotate(var(--r))}}
@@ -176,8 +168,8 @@ button{font:inherit;color:inherit}
   </div></div>
 </div>
 
-<button class="music off" id="music" type="button" aria-label="Bật hoặc tắt nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-<button class="fs" id="fs" type="button" aria-label="Toàn màn hình"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="music" id="music" type="button" aria-label="Bật hoặc tắt nhạc"><span id="mIcon">♪</span> <span id="mLabel">Bật nhạc</span></button>
+<button class="fs" id="fs" type="button" aria-label="Toàn màn hình">⛶ Toàn màn hình</button>
 <div id="dawn"></div>
 <canvas id="scene"></canvas>
 <div class="msg" id="msg"><div class="card">
@@ -205,8 +197,8 @@ button{font:inherit;color:inherit}
     <div class="c-n" id="cNames"></div>
     <p class="c-p">chính thức là người yêu của nhau<br>kể từ ngày <span id="cDate"></span></p>
     <div class="c-signs">
-      <div class="c-box"><div class="c-sign"><canvas id="sg0" width="780" height="300"></canvas><span class="c-h">Ký tại đây</span><button class="c-x" type="button">Xóa</button></div><div class="c-nm" id="nm0"></div></div>
-      <div class="c-box"><div class="c-sign"><canvas id="sg1" width="780" height="300"></canvas><span class="c-h">Ký tại đây</span><button class="c-x" type="button">Xóa</button></div><div class="c-nm" id="nm1"></div></div>
+      <div class="c-box"><div class="c-sign"><canvas id="sg0" width="520" height="200"></canvas><span class="c-h">Ký tại đây</span><button class="c-x" type="button">Xóa</button></div><div class="c-nm" id="nm0"></div></div>
+      <div class="c-box"><div class="c-sign"><canvas id="sg1" width="520" height="200"></canvas><span class="c-h">Ký tại đây</span><button class="c-x" type="button">Xóa</button></div><div class="c-nm" id="nm1"></div></div>
       <div class="stamp" id="stamp">♥</div>
     </div>
     <button class="c-btn" id="stampBtn" type="button">Đóng dấu ♥</button>
@@ -278,10 +270,7 @@ addEventListener("pointermove", (e) => {
   $("tilt").style.setProperty("--rx", (-(y / VH - 0.5) * 12).toFixed(1) + "deg");
 });
 const openBook = () => $("book").classList.add("open");
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-if (isIOS) $("fs").style.display = "none";
 async function goFull() {
-  if (isIOS) return; /* chế độ toàn màn hình của Safari iPad làm thanh trạng thái hiện xuống sau mỗi lần chạm */
   const el = document.documentElement, rf = el.requestFullscreen || el.webkitRequestFullscreen;
   if (rf && !(document.fullscreenElement || document.webkitFullscreenElement)) { try { await rf.call(el); } catch (_) {} }
   if (coarse && screen.orientation && screen.orientation.lock) { try { await screen.orientation.lock("landscape"); } catch (_) {} }
@@ -297,7 +286,7 @@ addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") &&
 
 /* ---------- Three.js ---------- */
 const renderer = new THREE.WebGLRenderer({ canvas: $("scene"), alpha: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 400);
 const heart = new THREE.Group();
@@ -435,7 +424,7 @@ addEventListener("pointerup", () => { dragging = false; });
 /* Nhịp tim "thình-thịch" nhanh và rộn ràng */
 const pc = (p) => { const a = Math.min(1, p / 0.05) * Math.exp(-p * 9), q = p - 0.26, b = q > 0 ? Math.min(1, q / 0.04) * 0.6 * Math.exp(-q * 11) : 0; return Math.min(1, (a + b) * 1.4); };
 const clock = new THREE.Clock();
-let burstAt = null, burstTarget = null, excited = false, ph = 0, last = 0, heartHide = false, heartFade = 1, lowPower = false, fcount = 0;
+let burstAt = null, burstTarget = null, excited = false, ph = 0, last = 0, heartHide = false, heartFade = 1;
 (function frame() {
   requestAnimationFrame(frame);
   const t = clock.getElapsedTime(), dt = Math.min(0.05, t - last); last = t;
@@ -453,11 +442,10 @@ let burstAt = null, burstTarget = null, excited = false, ph = 0, last = 0, heart
   heart.position.y = heart.userData.baseY + (reduce ? 0 : Math.sin(t * 1.25) * 0.15) + pulse * 0.12;
   heart.scale.setScalar(1 + 0.11 * pulse);
   heartFade += ((heartHide ? 0 : 1) - heartFade) * 0.05; /* ẩn trái tim khi bắn pháo hoa */
-  heart.visible = heartFade > 0.01 && !lowPower;
+  heart.visible = heartFade > 0.01;
   heart.children.forEach((m) => { m.material.uniforms.uFade.value = heartFade; });
   heart.updateMatrixWorld(); U.uHeart.value.copy(heart.matrixWorld);
-  fcount++;
-  if (!(lowPower && fcount % 2)) renderer.render(scene, camera); /* khi giấy danh phận hiện: vẽ 30 hình/giây để nhường sức cho việc ký */
+  renderer.render(scene, camera);
 })();
 
 /* ---------- Hiệu ứng chạm ---------- */
@@ -474,7 +462,7 @@ const rain = () => { for (let i = 0; i < 46; i++) setTimeout(() => pop(Math.rand
 
 /* ---------- Nhạc ---------- */
 const bgm = $("bgm"); let playing = false, fade;
-const syncMusic = () => $("music").classList.toggle("off", !playing);
+const syncMusic = () => { $("mIcon").textContent = playing ? "❚❚" : "♪"; $("mLabel").textContent = playing ? "Tắt nhạc" : "Bật nhạc"; };
 async function playMusic() {
   try { bgm.volume = 0; await bgm.play(); playing = true; clearInterval(fade); fade = setInterval(() => { bgm.volume = Math.min(0.55, bgm.volume + 0.03); if (bgm.volume >= 0.55) clearInterval(fade); }, 90); }
   catch (_) { playing = false; }
@@ -487,7 +475,7 @@ playMusic();
 ["pointerup", "touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, (e) => { if (!playing && !userPaused && !(e.target.closest && e.target.closest(".music"))) playMusic(); }, true));
 bgm.addEventListener("playing", () => { playing = true; syncMusic(); });
 bgm.addEventListener("pause", () => { playing = false; syncMusic(); });
-bgm.querySelector("source").addEventListener("error", () => { $("music").title = "Chưa có file nhạc"; });
+bgm.querySelector("source").addEventListener("error", () => { $("mLabel").textContent = "Chưa có file nhạc"; });
 
 /* ---------- Kịch bản ---------- */
 const sub = $("sub"), main = $("main"), hint = $("hint"), choices = $("choices"), dots = $("dots");
@@ -611,7 +599,7 @@ async function finaleFlow() {
 function certPhase() {
   $("cDate").textContent = new Date().toLocaleDateString("vi-VN");
   $("msg").classList.remove("on"); sky.classList.add("full", "fade");
-  $("cert").classList.add("on"); $("dawn").classList.add("on"); lowPower = true;
+  $("cert").classList.add("on"); $("dawn").classList.add("on");
   setInterval(() => { if (Math.random() < 0.25) pop(Math.random() * VW, VH * (0.6 + Math.random() * 0.4)); }, 250);
 }
 function startFinale() {
@@ -627,7 +615,7 @@ function startFinale() {
 const fw = $("fw"), fx = fw.getContext("2d");
 let rockets = [], sparks = [], flashes = [], fwRun = false, fwEnd = 0, fwTimer = 0, hideT = 0;
 const PAL = [[338, 100, 68], [350, 95, 72], [44, 100, 66], [285, 90, 74], [18, 100, 68], [172, 80, 62], [318, 95, 74], [210, 90, 72]];
-function fwSize() { const d = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2); fw.width = VW * d; fw.height = VH * d; fx.setTransform(d, 0, 0, d, 0, 0); }
+function fwSize() { const d = Math.min(devicePixelRatio || 1, 2); fw.width = VW * d; fw.height = VH * d; fx.setTransform(d, 0, 0, d, 0, 0); }
 addEventListener("resize", fwSize); addEventListener("orientationchange", () => setTimeout(fwSize, 300)); fwSize();
 const fsc = () => Math.max(0.6, VH / 800);
 function launch(kind) {
@@ -695,52 +683,40 @@ function fireworks(ms) {
 }
 
 /* ====== Ký tên: ngón tay, chuột hoặc Apple Pencil (nhận lực nhấn, chống chạm nhầm bằng lòng bàn tay) ====== */
-const signed = [false, false]; let penAt = 0;
-/* ghi lại lúc bút còn hoạt động để chặn lòng bàn tay / ngón tay chạm nhầm khi đang dùng bút */
-["pointerdown", "pointermove", "pointerup"].forEach((ev) => addEventListener(ev, (e) => { if (e.pointerType === "pen") penAt = performance.now(); }, true));
+const signed = [false, false]; let penSeen = false;
 const refreshStamp = () => $("stampBtn").classList.toggle("show", signed[0] && signed[1] && !$("cert").classList.contains("done"));
 function setupSign(i) {
   const cv = $("sg" + i), cx = cv.getContext("2d"), box = cv.parentElement;
-  cx.lineCap = cx.lineJoin = "round"; cx.strokeStyle = cx.fillStyle = "#5a1230";
-  let down = false, id = null, len = 0, px = 0, py = 0, mx = 0, my = 0, pr = 0.5;
+  cx.lineCap = cx.lineJoin = "round"; cx.strokeStyle = "#5a1230";
+  let down = false, id = null, len = 0, px = 0, py = 0, mx = 0, my = 0;
   /* tự quy đổi tọa độ, đúng cả khi trang đang bị xoay ngang bằng CSS */
   const pt = (e) => {
     const r = cv.getBoundingClientRect();
     return rot ? [((e.clientY - r.top) / r.height) * cv.width, ((r.right - e.clientX) / r.width) * cv.height]
                : [((e.clientX - r.left) / r.width) * cv.width, ((e.clientY - r.top) / r.height) * cv.height];
   };
-  /* nét luôn đủ đậm để thấy rõ: bút nhận lực nhấn (1,6–5 px), ngón tay/chuột nét đều */
-  const wid = (e) => {
-    const k = cv.width / cv.clientWidth;
-    if (e.pointerType === "pen") { pr = pr * 0.6 + (e.pressure || 0.5) * 0.4; return (1.6 + pr * 3.4) * k; }
-    return 3.2 * k;
-  };
-  const mark = () => { if (len > 210 && !signed[i]) { signed[i] = true; refreshStamp(); } };
   const draw = (e) => {
     const [x, y] = pt(e), mxn = (px + x) / 2, myn = (py + y) / 2;
-    cx.lineWidth = wid(e);
+    cx.lineWidth = e.pointerType === "pen" ? 1.5 + e.pressure * 5 : 4;
     cx.beginPath(); cx.moveTo(mx, my); cx.quadraticCurveTo(px, py, mxn, myn); cx.stroke();
     len += Math.hypot(x - px, y - py); mx = mxn; my = myn; px = x; py = y;
   };
   cv.addEventListener("pointerdown", (e) => {
     e.stopPropagation();
-    if (down) return; /* đang ký thì bỏ qua các điểm chạm thừa */
-    if (e.pointerType === "touch" && performance.now() - penAt < 1500) return; /* đang dùng bút: bỏ qua lòng bàn tay */
-    e.preventDefault(); down = true; id = e.pointerId;
-    try { cv.setPointerCapture(id); } catch (_) {}
-    [px, py] = pt(e); mx = px; my = py; pr = e.pressure || 0.5; box.classList.add("signing");
-    cx.beginPath(); cx.arc(px, py, wid(e) / 2, 0, 6.2832); cx.fill(); /* chấm đầu nét: chạm nhẹ cũng có mực */
+    if (e.pointerType === "pen") penSeen = true;
+    if (penSeen && e.pointerType === "touch") return;
+    e.preventDefault(); down = true; id = e.pointerId; cv.setPointerCapture(id);
+    [px, py] = pt(e); mx = px; my = py; box.classList.add("signing");
   });
   cv.addEventListener("pointermove", (e) => {
     if (!down || e.pointerId !== id) return;
-    e.preventDefault();
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-    (evs.length ? evs : [e]).forEach(draw); mark();
+    (evs.length ? evs : [e]).forEach(draw);
+    if (len > 140 && !signed[i]) { signed[i] = true; refreshStamp(); }
   });
-  const end = (e) => { if (e.pointerId === id) { down = false; mark(); } };
+  const end = (e) => { if (e.pointerId === id) down = false; };
   cv.addEventListener("pointerup", (e) => { e.stopPropagation(); end(e); });
   cv.addEventListener("pointercancel", end);
-  cv.addEventListener("lostpointercapture", end);
   box.querySelector(".c-x").addEventListener("click", (e) => {
     e.stopPropagation(); cx.clearRect(0, 0, cv.width, cv.height); len = 0; signed[i] = false; box.classList.remove("signing"); refreshStamp();
   });
@@ -813,11 +789,6 @@ $("stampBtn").addEventListener("click", (e) => {
   const t0 = fStart, f = (n) => String(n).padStart(2, "0");
   setInterval(() => { const sec = Math.floor((performance.now() - t0) / 1000); $("clk").textContent = f(Math.floor(sec / 3600)) + ":" + f(Math.floor(sec / 60) % 60) + ":" + f(sec % 60); }, 1000);
 });
-
-/* Chặn Safari cuộn, kéo, thu phóng trang: đây là nguyên nhân màn hình bị "trôi" và nét ký bị ngắt khi dùng Apple Pencil */
-document.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
-document.addEventListener("touchstart", (e) => { if (e.target.matches && e.target.matches(".c-sign canvas")) e.preventDefault(); }, { passive: false });
-["gesturestart", "gesturechange"].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault()));
 </script>
 </body>
 </html>
